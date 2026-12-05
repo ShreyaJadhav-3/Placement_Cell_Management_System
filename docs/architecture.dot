@@ -1,0 +1,15 @@
+digraph A {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.5, ranksep=0.8, bgcolor="white", pad=0.3];
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#16213e", penwidth=1.3];
+  edge [fontname="Helvetica", fontsize=9.5, color="#555555"];
+  subgraph cluster_c { label="Browser (Vercel)"; style="rounded,dashed"; color="#999999"; fontsize=10;
+    ui [label="React 19 SPA\nVite · React Router · Recharts\n3 role-based portals", fillcolor="#e9ecfb"]; }
+  subgraph cluster_s { label="API server (Render / Railway)"; style="rounded,dashed"; color="#999999"; fontsize=10;
+    api [label="Node.js + Express 5\nJWT auth · RBAC · zod validation\nhelmet · rate limit", fillcolor="#fdf1e1"];
+  }
+  pg [label="PostgreSQL 16 (Neon)\n20 tables · 7 domains · 13 enum types\n8 views + 1 materialized view\n16 functions / procedures · 18 triggers\nroles · RLS · audit log", shape=cylinder, fillcolor="#e5f5ec", color="#1d8a5a"];
+  mg [label="MongoDB (Atlas)\nmessages\ninterview_experiences\nactivity_logs (TTL)", shape=cylinder, fillcolor="#fdf3dc", color="#a86a0c"];
+  ui -> api [label="HTTPS / JSON\nBearer JWT"];
+  api -> pg [label="pg pool · parameterised SQL\nBEGIN…COMMIT (ACID)"];
+  api -> mg [label="official driver\naggregation pipelines (BASE)"];
+}

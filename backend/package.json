@@ -1,0 +1,31 @@
+{
+  "name": "pcms-backend",
+  "version": "2.0.0",
+  "description": "Placement Cell Management System API (PostgreSQL + MongoDB)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "db:seed-mongo": "node scripts/seed-mongo.js",
+    "db:export-queries": "node scripts/export-queries.js",
+    "demo:transactions": "node scripts/transactions-demo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.18.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.16.0",
+    "zod": "^4.6.7"
+  }
+}

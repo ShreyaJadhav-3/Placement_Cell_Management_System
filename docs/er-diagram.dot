@@ -1,0 +1,74 @@
+// EER diagram (Chen notation) — render: dot -Tpng er-diagram.dot -o er-diagram.png
+graph EER {
+  graph [layout=neato, overlap=false, splines=true, sep="+12", fontname="Helvetica", bgcolor="white", pad=0.3];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#555555"];
+
+  // ---------- entities (rectangles); weak entities = double rectangles
+  node [shape=box, style="filled", fillcolor="#e9ecfb", color="#3346b8", penwidth=1.4];
+  USER [label="USER", pos="0,6!"];
+  ADMIN [label="ADMIN (TnP)", pos="-4.5,3.6!"];
+  STUDENT [label="STUDENT", pos="0,2.6!"];
+  ALUMNI [label="ALUMNI", pos="5,3.6!"];
+  DEPARTMENT [label="DEPARTMENT", pos="5.4,0.6!"];
+  SKILL [label="SKILL", pos="-5.2,0.4!"];
+  COMPANY [label="COMPANY", pos="-7.6,-4.6!"];
+  DRIVE [label="PLACEMENT_DRIVE", pos="-2.2,-4.6!"];
+  TRAINING [label="TRAINING_PROGRAM", pos="6.2,-2.4!"];
+  NOTICE [label="NOTICE", pos="-8.2,3.6!"];
+  APPLICATION [label="APPLICATION\n(associative entity)", pos="0,-1.6!"];
+  OFFER [label="OFFER", pos="4.2,-5.4!"];
+  node [peripheries=2, fillcolor="#fdf1e1", color="#b46a0c"];
+  CONTACT [label="COMPANY_CONTACT", pos="-10.4,-7.2!"];
+  ROUND [label="DRIVE_ROUND", pos="-2.2,-8.4!"];
+
+  // ---------- relationships (diamonds); identifying = double diamonds
+  node [shape=diamond, peripheries=1, style="filled", fillcolor="#ffffff", color="#16213e", fontsize=10, width=1.2, height=0.7];
+  ISA [shape=invtriangle, label="ISA\n(d, total)", fillcolor="#fff7e8", pos="0,4.5!", width=1.0, height=0.8];
+  BELONGS [label="BELONGS_TO", pos="3.2,1.6!"];
+  HAS_SKILL [label="HAS_SKILL", pos="-2.8,1.5!"];
+  APPLIES [label="APPLIES", pos="0,0.4!"];
+  FOR_DRIVE [label="FOR", pos="-1.1,-3.0!"];
+  CONDUCTS [label="CONDUCTS", pos="-5,-4.6!"];
+  OPEN_TO [label="OPEN_TO", pos="2.6,-3.6!"];
+  ENROLLS [label="ENROLLS_IN", pos="4.0,-0.6!"];
+  RESULTS [label="RESULT_IN", pos="0.9,-6.4!"];
+  LEADS_TO [label="LEADS_TO", pos="2.6,-4.9!", fontsize=9];
+  POSTS [label="POSTS", pos="-6.4,3.6!"];
+  node [peripheries=2];
+  HAS_CONTACT [label="HAS_CONTACT", pos="-9.2,-6.0!"];
+  HAS_ROUND [label="HAS_ROUND", pos="-2.2,-6.6!"];
+  node [peripheries=1];
+
+  // ---------- key / special attributes (ellipses)
+  node [shape=ellipse, style="filled", fillcolor="#ffffff", color="#888888", fontsize=9.5, width=0.4, height=0.3];
+  a_uid [label=<<u>user_id</u>>, pos="-1.6,7!"]; a_email [label="email (unique)", pos="1.7,7!"];
+  a_roll [label=<<u>student_id</u>, roll_no>, pos="-2.6,3.1!"];
+  a_name [label="name\n(first, middle, last)", pos="2.8,2.9!"]; a_age [label="age (derived)", style="dashed,filled", pos="-1.6,1.9!"];
+  a_cno [label=<<u>contact_no</u> (partial)>, style="filled,dashed", pos="-11.2,-8.4!"];
+  a_rno [label=<<u>round_no</u> (partial)>, style="filled,dashed", pos="-4.2,-9.4!"];
+  a_status [label="status, applied_at", pos="1.9,-1.0!"];
+  a_res [label="result, score", pos="2.4,-7.4!"];
+  a_ctc [label="ctc_lpa, eligibility…", pos="-4.6,-5.8!"];
+  a_prof [label="proficiency", pos="-4.2,2.2!"];
+  a_att [label="sessions_attended,\ncertified", pos="7.4,-0.6!"];
+
+  // ---------- edges  (double line = total participation)
+  USER -- ISA; ISA -- ADMIN; ISA -- STUDENT; ISA -- ALUMNI;
+  USER -- a_uid; USER -- a_email;
+  STUDENT -- a_roll; STUDENT -- a_name; STUDENT -- a_age;
+  STUDENT -- BELONGS [label="N", color="#16213e:#16213e"]; BELONGS -- DEPARTMENT [label="1"];
+  ALUMNI -- BELONGS [label="N"];
+  STUDENT -- HAS_SKILL [label="M"]; HAS_SKILL -- SKILL [label="N"]; HAS_SKILL -- a_prof;
+  STUDENT -- APPLIES [label="1"]; APPLIES -- APPLICATION [label="N", color="#16213e:#16213e"];
+  APPLICATION -- FOR_DRIVE [label="N", color="#16213e:#16213e"]; FOR_DRIVE -- DRIVE [label="1"];
+  APPLICATION -- a_status;
+  COMPANY -- CONDUCTS [label="1"]; CONDUCTS -- DRIVE [label="N", color="#16213e:#16213e"]; DRIVE -- a_ctc;
+  COMPANY -- HAS_CONTACT [label="1"]; HAS_CONTACT -- CONTACT [label="N", color="#16213e:#16213e"]; CONTACT -- a_cno;
+  DRIVE -- HAS_ROUND [label="1"]; HAS_ROUND -- ROUND [label="N", color="#16213e:#16213e"]; ROUND -- a_rno;
+  APPLICATION -- RESULTS [label="M"]; RESULTS -- ROUND [label="N"]; RESULTS -- a_res;
+  DRIVE -- OPEN_TO [label="M"]; OPEN_TO -- DEPARTMENT [label="N"];
+  APPLICATION -- LEADS_TO [label="1"]; LEADS_TO -- OFFER [label="1", color="#16213e:#16213e"];
+  STUDENT -- ENROLLS [label="M"]; ENROLLS -- TRAINING [label="N"]; ENROLLS -- a_att;
+  ADMIN -- POSTS [label="1"]; POSTS -- NOTICE [label="N"];
+}
